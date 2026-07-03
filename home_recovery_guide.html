@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>进食障碍居家康复指南</title>
+<style>
+:root {
+  --bg: #fdf8f3;
+  --card-bg: #ffffff;
+  --green-50: #f0f7f0;
+  --green-100: #d4ecd4;
+  --green-300: #7cbf7c;
+  --green-500: #4a9e4a;
+  --green-700: #2d6a2d;
+  --warm-50: #fff9ed;
+  --warm-100: #ffeecc;
+  --warm-300: #f5c56b;
+  --warm-500: #e6a817;
+  --warm-700: #8b6910;
+  --text: #2d2d2d;
+  --text-light: #6b6b6b;
+  --text-muted: #999;
+  --border: #e8e0d8;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+/* Header */
+header {
+  background: linear-gradient(135deg, #e8f5e9 0%, #fff8e1 50%, #e8f5e9 100%);
+  text-align: center;
+  padding: 60px 20px 50px;
+}
+header h1 {
+  font-size: 2.2rem;
+  color: var(--green-700);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+header .intro {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+/* Nav */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+nav a {
+  display: inline-block;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover, nav a.active {
+  color: var(--green-500);
+  border-bottom-color: var(--green-500);
+}
+/* Main */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+section {
+  margin-bottom: 48px;
+}
+section h2 {
+  font-size: 1.5rem;
+  color: var(--green-700);
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--green-100);
+}
+section > .section-desc {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--green-300);
+}
+.card.warm { border-left-color: var(--warm-300); }
+.card h3 {
+  font-size: 1.1rem;
+  color: var(--green-700);
+  margin-bottom: 8px;
+}
+.card.warm h3 { color: var(--warm-700); }
+.card ul { padding-left: 20px; margin-top: 8px; }
+.card li { margin-bottom: 6px; font-size: 0.93rem; color: var(--text-light); }
+/* Timeline */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--green-300), var(--warm-300), var(--green-300));
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--green-300);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--green-300);
+}
+.timeline-item:nth-child(2)::before { background: var(--warm-300); box-shadow: 0 0 0 2px var(--warm-300); }
+.timeline-item:nth-child(3)::before { background: var(--warm-500); box-shadow: 0 0 0 2px var(--warm-500); }
+.timeline-item:nth-child(4)::before { background: var(--green-500); box-shadow: 0 0 0 2px var(--green-500); }
+.timeline-item .phase-label {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--green-50);
+  color: var(--green-700);
+  margin-bottom: 8px;
+}
+.timeline-item h4 { font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+.timeline-item .phase-time { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px; }
+.timeline-item ul { padding-left: 20px; }
+.timeline-item li { font-size: 0.9rem; color: var(--text-light); margin-bottom: 4px; }
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+}
+thead { background: var(--green-50); }
+th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--green-700);
+  white-space: nowrap;
+}
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-light); }
+tr:last-child td { border-bottom: none; }
+/* BMI Calculator */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.calc-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  gap: 4px;
+}
+.calc-grid input, .calc-grid select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: var(--font);
+  background: #fff;
+}
+.calc-grid input:focus, .calc-grid select:focus {
+  outline: none;
+  border-color: var(--green-300);
+  box-shadow: 0 0 0 3px var(--green-100);
+}
+.calc-btn {
+  display: inline-block;
+  padding: 10px 28px;
+  background: var(--green-500);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.calc-btn:hover { background: var(--green-700); }
+.bmi-gauge {
+  position: relative;
+  height: 32px;
+  background: linear-gradient(to right, #f5c56b 0%, #7cbf7c 33%, #4a9e4a 50%, #7cbf7c 66%, #f5c56b 80%, #e07050 100%);
+  border-radius: 16px;
+  margin: 20px 0 10px;
+}
+.bmi-marker {
+  position: absolute;
+  top: -8px;
+  width: 2px;
+  height: 48px;
+  background: var(--text);
+  transition: left 0.5s ease;
+}
+.bmi-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.result-box {
+  background: var(--green-50);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-top: 16px;
+  display: none;
+}
+.result-box.show { display: block; }
+.result-box .result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.9rem;
+}
+.result-box .result-row:last-child { border: none; }
+.result-box .result-label { color: var(--text-light); }
+.result-box .result-value { font-weight: 600; color: var(--text); }
+.result-box .bmi-level {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+/* Recipe Cards */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.recipe-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s;
+}
+.recipe-card:hover { transform: translateY(-2px); }
+.recipe-card .recipe-icon { font-size: 2rem; }
+.recipe-card .recipe-name { font-size: 1rem; font-weight: 600; color: var(--text); }
+.recipe-card .recipe-meal {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  background: var(--warm-50);
+  color: var(--warm-700);
+}
+.recipe-card .recipe-macros {
+  display: flex;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.recipe-card .recipe-kcal { font-size: 1.2rem; font-weight: 700; color: var(--green-700); }
+.recipe-card .recipe-steps { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+/* Transitions */
+.steps-list { counter-reset: step; list-style: none; padding-left: 0; }
+.steps-list li {
+  counter-increment: step;
+  position: relative;
+  padding: 14px 14px 14px 56px;
+  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+  font-size: 0.93rem;
+  color: var(--text-light);
+}
+.steps-list li::before {
+  content: "第" counter(step) "步";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green-100);
+  color: var(--green-700);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+.steps-list li strong { color: var(--text); }
+/* Recovery tips */
+.tip-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.tip-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  border-top: 3px solid var(--green-300);
+}
+.tip-card h4 { font-size: 0.98rem; color: var(--green-700); margin-bottom: 8px; }
+.tip-card p, .tip-card ul { font-size: 0.85rem; color: var(--text-light); }
+.tip-card ul { padding-left: 18px; margin-top: 6px; }
+.tip-card li { margin-bottom: 4px; }
+.danger-signals {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 16px;
+}
+.danger-signals h4 { color: #b91c1c; margin-bottom: 8px; }
+.danger-signals ul { padding-left: 20px; }
+.danger-signals li { font-size: 0.88rem; color: #7f1d1d; margin-bottom: 4px; }
+/* Footer */
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+footer p { max-width: 700px; margin: 0 auto; line-height: 1.8; }
+/* Responsive */
+@media (max-width: 640px) {
+  header { padding: 40px 16px 32px; }
+  header h1 { font-size: 1.6rem; }
+  main { padding: 20px 12px 40px; }
+  section h2 { font-size: 1.25rem; }
+  .calc-grid { grid-template-columns: 1fr 1fr; }
+  .recipe-grid { grid-template-columns: 1fr; }
+  .tip-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>进食障碍居家康复指南</h1>
+  <p class="subtitle">基于临床循证实践的自主康复路径</p>
+  <p class="intro">
+    康复是一段需要耐心与温柔的旅程。无论你正处在哪个阶段，每一天的坚持都在为身体和心灵积蓄力量。
+    本指南提供科学的自主康复框架，请在专业团队指导下使用。
+  </p>
+</header>
+
+<nav id="topNav">
+  <a href="#timeline">康复阶段</a>
+  <a href="#six-meals">六餐制</a>
+  <a href="#bmi-calc">BMI计算器</a>
+  <a href="#recipes">食谱库</a>
+  <a href="#transition">营养过渡</a>
+  <a href="#wellness">身心治疗</a>
+</nav>
+
+<main>
+
+<!-- 康复阶段时间线 -->
+<section id="timeline">
+  <h2>康复阶段</h2>
+  <p class="section-desc">进食障碍的恢复通常需要数月至数年，按阶段推进有助于降低焦虑、建立可预期目标。</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="phase-label">第一阶段</span>
+      <h4>评估与准备</h4>
+      <p class="phase-time">典型时长：第 1 周</p>
+      <ul>
+        <li><strong>核心目标：</strong>完成身体评估，建立家庭支持框架</li>
+        <li>就医完成 BMI、血常规、电解质、心电图等基础检查</li>
+        <li>开始记录每日饮食日志（时间、食物、量、情绪）</li>
+        <li>移除家中体重秤，停止每日称重</li>
+        <li>与家人坦诚沟通康复计划，明确各自角色</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <span class="phase-label">第二阶段</span>
+      <h4>营养重建</h4>
+      <p class="phase-time">典型时长：第 2 - 8 周</p>
+      <ul>
+        <li><strong>核心目标：</strong>打破饥饿循环，重建进食节律</li>
+        <li>以肠内营养补充剂（安素 / 能全力等）起步，稳定能量摄入</li>
+        <li>逐步引入固体食物，从软食过渡到正常质地</li>
+        <li>严格执行六餐制，定时定量，每餐时限 30 分钟</li>
+        <li>饭后静坐 30 分钟，严禁立即运动或补偿行为</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <span class="phase-label">第三阶段</span>
+      <h4>体重恢复</h4>
+      <p class="phase-time">典型时长：第 9 - 16 周</p>
+      <ul>
+        <li><strong>核心目标：</strong>持续增重至目标体重范围</li>
+        <li>增重目标 0.5 - 1 kg / 周，不过快也不过慢</li>
+        <li>热量随体重增长逐步增加，确保正向能量平衡</li>
+        <li>建立规律进食节奏，减少对营养剂的依赖</li>
+        <li>开始尝试轻度社交饮食场景（如与家人外出用餐）</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <span class="phase-label">第四阶段</span>
+      <h4>维持巩固</h4>
+      <p class="phase-time">典型时长：第 17 周起</p>
+      <ul>
+        <li><strong>核心目标：</strong>稳定体重，恢复正常饮食生活</li>
+        <li>达到目标体重（BMI &ge; 18.5）后维持 6 个月以上</li>
+        <li>逐渐增加食物多样性，减少食物禁忌和恐惧</li>
+        <li>恢复正常社交饮食，参与聚餐、节日等场景</li>
+        <li>建立长期预防复发策略，定期随访</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 六餐制详解 -->
+<section id="six-meals">
+  <h2>六餐制定时定量</h2>
+  <p class="section-desc">六餐制是进食障碍营养康复的核心手段——通过高频次、定时定量的进食模式，稳定血糖、减少饥饿恐慌、重建饥饿-饱腹感知。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>餐次</th><th>参考时间</th><th>内容建议</th><th>热量参考</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>早餐</td><td>7:00 - 8:00</td><td>主食 + 蛋 + 奶</td><td>350 - 500 kcal</td></tr>
+        <tr><td>早加餐</td><td>9:30 - 10:00</td><td>水果 / 坚果 / 安素 1 杯</td><td>150 - 250 kcal</td></tr>
+        <tr><td>午餐</td><td>11:30 - 12:30</td><td>荤 + 素 + 主食</td><td>500 - 700 kcal</td></tr>
+        <tr><td>午加餐</td><td>15:00 - 15:30</td><td>安素 1 杯 / 酸奶 + 点心</td><td>250 - 350 kcal</td></tr>
+        <tr><td>晚餐</td><td>17:30 - 18:30</td><td>荤 + 素 + 主食</td><td>500 - 700 kcal</td></tr>
+        <tr><td>晚加餐</td><td>20:00 - 20:30</td><td>安素 1 杯 / 牛奶 + 饼干</td><td>150 - 250 kcal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>执行要点</h3>
+    <ul>
+      <li><strong>每餐时限 30 分钟：</strong>超时未完成也停下来，等待下一餐，不补不追</li>
+      <li><strong>饭后静坐 30 分钟：</strong>减少补偿冲动，帮助消化系统适应食物</li>
+      <li><strong>严禁饭后立即运动：</strong>运动安排在餐后 1 小时以上，且需家人知情</li>
+      <li><strong>安素 1 杯 = 约 250 kcal：</strong>每杯用 4-5 平勺安素粉冲调约 250ml</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 热量递增路径 -->
+<section id="calorie-path">
+  <h2>热量递增路径</h2>
+  <p class="section-desc">不同 BMI 区间对应不同的能量需求。以下为通用参考，个体差异请结合医生/营养师指导调整。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>阶段</th><th>每日总热量</th><th>安素 / 营养剂</th><th>固体食物</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>极低体重（BMI &lt; 13）</td><td>1200 - 1500 kcal</td><td>4 - 6 杯安素为主</td><td>少量流质</td></tr>
+        <tr><td>低体重恢复（BMI 13 - 15）</td><td>1500 - 2000 kcal</td><td>2 - 4 杯安素</td><td>逐步引入固体</td></tr>
+        <tr><td>增重期（BMI 15 - 17）</td><td>2000 - 2500 kcal</td><td>1 - 2 杯安素</td><td>固体为主</td></tr>
+        <tr><td>接近目标（BMI 17 - 18.5）</td><td>2200 - 2800 kcal</td><td>逐步停用</td><td>全固体六餐</td></tr>
+        <tr><td>维持期（BMI &ge; 18.5）</td><td>2000 - 2500 kcal</td><td>按需补充</td><td>正常饮食</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card warm">
+    <h3>重要提醒</h3>
+    <ul>
+      <li>安素每日上限为 <strong>8 杯</strong>（约 2000 kcal），超过此量需医生评估</li>
+      <li>每日总热量上限 <strong>3000 kcal</strong>，避免再喂养综合征风险</li>
+      <li>极低体重患者初期需在医疗监护下启动营养重建，不可完全居家</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 肠内营养剂到正常饮食转换 -->
+<section id="transition">
+  <h2>营养剂到正常饮食：六步递进法</h2>
+  <p class="section-desc">从全液体营养过渡到全固体饮食需要循序渐进，每步停留 2 - 4 周，根据体重增长和胃肠道耐受情况判断进阶时机。</p>
+  <ol class="steps-list">
+    <li>
+      <strong>全液体营养</strong><br>
+      安素 / 能全力为主，6 - 8 杯 / 天（约 1500 - 2000 kcal）。此阶段目标为稳定能量摄入、启动体重恢复。
+    </li>
+    <li>
+      <strong>液体 + 流质</strong><br>
+      安素逐步减至 5 - 6 杯 / 天，同时引入粥、酸奶、蒸蛋等流质/半流质食物。
+    </li>
+    <li>
+      <strong>液体 + 软食</strong><br>
+      安素减至 3 - 4 杯 / 天，固体部分引入软饭、烂面、蒸菜、鱼肉泥等易消化软食。
+    </li>
+    <li>
+      <strong>安素仅加餐</strong><br>
+      安素减至 2 杯 / 天（早加餐 + 午加餐或晚加餐），三餐改为正常固体饮食。
+    </li>
+    <li>
+      <strong>安素仅晚间</strong><br>
+      安素减至 1 杯 / 天（晚加餐），其余五餐为固体饮食。此阶段已接近正常饮食模式。
+    </li>
+    <li>
+      <strong>全固体饮食</strong><br>
+      停用安素，六餐均为固体食物。每日总热量维持在 2000 - 2500 kcal，确保体重稳定。
+    </li>
+  </ol>
+  <p style="font-size:0.85rem;color:var(--text-muted);margin-top:12px;">
+    进阶信号：连续 2 周体重稳定增长 + 无腹胀/腹泻/恶心等耐受不良 + 心理上对增加食物种类无明显抗拒。
+  </p>
+</section>
+
+<!-- BMI 计算器 -->
+<section id="bmi-calc">
+  <h2>BMI 及营养需求计算器</h2>
+  <p class="section-desc">输入基本信息，获取个性化的 BMI 分级、基础代谢率（BMR）及营养建议。</p>
+  <div class="card">
+    <div class="calc-grid">
+      <label>身高（cm）<input type="number" id="height" placeholder="如 165" step="0.1" min="100" max="250"></label>
+      <label>体重（kg）<input type="number" id="weight" placeholder="如 42" step="0.1" min="20" max="300"></label>
+      <label>年龄（岁）<input type="number" id="age" placeholder="如 20" min="10" max="120"></label>
+      <label>性别
+        <select id="gender">
+          <option value="female">女性</option>
+          <option value="male">男性</option>
+        </select>
+      </label>
+    </div>
+    <button class="calc-btn" onclick="calculateBMI()">计算</button>
+
+    <div class="bmi-gauge">
+      <div class="bmi-marker" id="bmiMarker" style="left:0%"></div>
+    </div>
+    <div class="bmi-labels">
+      <span>10</span><span>13</span><span>15</span><span>17</span><span>18.5</span><span>24</span><span>28</span>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-row"><span class="result-label">当前 BMI</span><span class="result-value" id="rBmi">-</span></div>
+      <div class="result-row"><span class="result-label">BMI 分级</span><span class="result-value" id="rLevel">-</span></div>
+      <div class="result-row"><span class="result-label">基础代谢（BMR）</span><span class="result-value" id="rBmr">-</span></div>
+      <div class="result-row"><span class="result-label">起始热量建议</span><span class="result-value" id="rStartCal">-</span></div>
+      <div class="result-row"><span class="result-label">维持热量</span><span class="result-value" id="rMaintCal">-</span></div>
+      <div class="result-row"><span class="result-label">安素杯数建议</span><span class="result-value" id="rEnsure">-</span></div>
+      <div class="result-row"><span class="result-label">增重目标</span><span class="result-value" id="rTarget">-</span></div>
+      <div class="result-row"><span class="result-label">预计恢复周数</span><span class="result-value" id="rWeeks">-</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 食谱库 -->
+<section id="recipes">
+  <h2>简易食谱库</h2>
+  <p class="section-desc">12 道营养均衡、做法简单的康复餐，覆盖全天各餐次。热量计算为单份参考值。</p>
+
+  <h3 style="font-size:1rem;color:var(--text-light);margin:16px 0 10px;">早餐（3 道）</h3>
+  <div class="recipe-grid">
+    <div class="recipe-card">
+      <div class="recipe-icon">🥣</div>
+      <div class="recipe-name">牛奶燕麦粥</div>
+      <span class="recipe-meal">早餐</span>
+      <div class="recipe-kcal">约 380 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 14g</span><span>碳水 52g</span><span>脂肪 12g</span></div>
+      <div class="recipe-steps">燕麦片 40g 加牛奶 250ml 小火煮 5 分钟，打入 1 个鸡蛋搅匀，关火焖 2 分钟。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🍞</div>
+      <div class="recipe-name">花生酱香蕉吐司</div>
+      <span class="recipe-meal">早餐</span>
+      <div class="recipe-kcal">约 420 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 14g</span><span>碳水 50g</span><span>脂肪 18g</span></div>
+      <div class="recipe-steps">全麦吐司 2 片烤脆，抹花生酱 15g，铺香蕉半根切片，配全脂牛奶 200ml。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🥚</div>
+      <div class="recipe-name">蒸蛋配小米粥</div>
+      <span class="recipe-meal">早餐</span>
+      <div class="recipe-kcal">约 350 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 16g</span><span>碳水 38g</span><span>脂肪 14g</span></div>
+      <div class="recipe-steps">鸡蛋 2 个打散加温水 150ml、少许盐，上汽蒸 8 分钟。小米 30g 熬粥，配少许肉松。</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1rem;color:var(--text-light);margin:20px 0 10px;">午餐（4 道）</h3>
+  <div class="recipe-grid">
+    <div class="recipe-card">
+      <div class="recipe-icon">🍗</div>
+      <div class="recipe-name">照烧鸡腿饭</div>
+      <span class="recipe-meal">午餐</span>
+      <div class="recipe-kcal">约 620 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 35g</span><span>碳水 68g</span><span>脂肪 18g</span></div>
+      <div class="recipe-steps">去骨鸡腿肉 150g 用酱油+蜂蜜+姜腌制 20 分钟，少油煎熟。配米饭 180g、焯西兰花 100g。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🐟</div>
+      <div class="recipe-name">清蒸鲈鱼套餐</div>
+      <span class="recipe-meal">午餐</span>
+      <div class="recipe-kcal">约 550 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 38g</span><span>碳水 60g</span><span>脂肪 12g</span></div>
+      <div class="recipe-steps">鲈鱼 1 条（约 200g）加姜丝葱丝蒸 10 分钟，淋蒸鱼豉油 + 热油。配米饭 180g、炒青菜 150g。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🥩</div>
+      <div class="recipe-name">番茄牛腩面</div>
+      <span class="recipe-meal">午餐</span>
+      <div class="recipe-kcal">约 680 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 32g</span><span>碳水 72g</span><span>脂肪 22g</span></div>
+      <div class="recipe-steps">牛腩 120g 焯水后与番茄 2 个炖 40 分钟至软烂。配煮好的面条 200g（湿重），撒葱花。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🥟</div>
+      <div class="recipe-name">三鲜水饺</div>
+      <span class="recipe-meal">午餐</span>
+      <div class="recipe-kcal">约 580 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 28g</span><span>碳水 62g</span><span>脂肪 20g</span></div>
+      <div class="recipe-steps">猪肉末 100g + 虾仁 50g + 韭菜 80g 调馅，包 15 个水饺。煮熟配醋 + 香油蘸料。</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1rem;color:var(--text-light);margin:20px 0 10px;">晚餐（4 道）</h3>
+  <div class="recipe-grid">
+    <div class="recipe-card">
+      <div class="recipe-icon">🍲</div>
+      <div class="recipe-name">排骨玉米汤配饭</div>
+      <span class="recipe-meal">晚餐</span>
+      <div class="recipe-kcal">约 640 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 30g</span><span>碳水 70g</span><span>脂肪 22g</span></div>
+      <div class="recipe-steps">排骨 150g 焯水 + 玉米段 + 胡萝卜块炖 40 分钟调味。配米饭 180g，汤肉菜同食。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🥘</div>
+      <div class="recipe-name">麻婆豆腐饭</div>
+      <span class="recipe-meal">晚餐</span>
+      <div class="recipe-kcal">约 560 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 28g</span><span>碳水 62g</span><span>脂肪 18g</span></div>
+      <div class="recipe-steps">嫩豆腐 200g 切块，猪肉末 80g 炒香，加豆瓣酱 10g + 生抽，豆腐入锅烧 5 分钟勾薄芡。配米饭 180g。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🍝</div>
+      <div class="recipe-name">番茄虾仁意面</div>
+      <span class="recipe-meal">晚餐</span>
+      <div class="recipe-kcal">约 590 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 30g</span><span>碳水 68g</span><span>脂肪 16g</span></div>
+      <div class="recipe-steps">意面 80g（干重）煮熟。虾仁 100g + 番茄丁 150g 橄榄油炒出酱汁，与面翻拌，撒芝士粉。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🐔</div>
+      <div class="recipe-name">香菇滑鸡粥</div>
+      <span class="recipe-meal">晚餐</span>
+      <div class="recipe-kcal">约 480 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 32g</span><span>碳水 48g</span><span>脂肪 12g</span></div>
+      <div class="recipe-steps">大米 50g 熬粥底，鸡胸肉 100g 切片用姜丝+料酒+淀粉腌制后滑入粥中，加泡发香菇煮 5 分钟。</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1rem;color:var(--text-light);margin:20px 0 10px;">加餐（4 道）</h3>
+  <div class="recipe-grid">
+    <div class="recipe-card">
+      <div class="recipe-icon">🥤</div>
+      <div class="recipe-name">安素营养奶</div>
+      <span class="recipe-meal">加餐</span>
+      <div class="recipe-kcal">约 250 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 9g</span><span>碳水 34g</span><span>脂肪 9g</span></div>
+      <div class="recipe-steps">安素粉 4-5 平勺（约 55g）加温水 200ml 搅拌至完全溶解，温度不宜过高以免破坏营养。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🥜</div>
+      <div class="recipe-name">坚果酸奶杯</div>
+      <span class="recipe-meal">加餐</span>
+      <div class="recipe-kcal">约 280 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 11g</span><span>碳水 24g</span><span>脂肪 15g</span></div>
+      <div class="recipe-steps">全脂希腊酸奶 150g + 混合坚果 20g（核桃/杏仁/腰果）+ 蜂蜜 5g，拌匀即可。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🍌</div>
+      <div class="recipe-name">香蕉牛奶糊</div>
+      <span class="recipe-meal">加餐</span>
+      <div class="recipe-kcal">约 240 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 8g</span><span>碳水 38g</span><span>脂肪 7g</span></div>
+      <div class="recipe-steps">香蕉 1 根 + 全脂牛奶 200ml 用料理机打成糊。可撒少许肉桂粉增加风味。</div>
+    </div>
+    <div class="recipe-card">
+      <div class="recipe-icon">🍪</div>
+      <div class="recipe-name">牛奶苏打饼干</div>
+      <span class="recipe-meal">加餐</span>
+      <div class="recipe-kcal">约 230 kcal</div>
+      <div class="recipe-macros"><span>蛋白质 8g</span><span>碳水 30g</span><span>脂肪 9g</span></div>
+      <div class="recipe-steps">全脂牛奶 200ml 温热，搭配苏打饼干 4 片或消化饼干 3 片，简单方便，适合晚间加餐。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 身心治疗 -->
+<section id="wellness">
+  <h2>身心治疗建议</h2>
+  <p class="section-desc">康复不止于体重恢复，更需要心理重建和行为重塑。</p>
+
+  <div class="tip-cards">
+    <div class="tip-card">
+      <h4>正念饮食练习</h4>
+      <p>每天选择一餐，专注进食：放下手机，观察食物的颜色与气味，小口咀嚼（每口 20-30 次），感受食物的质地与味道。不评判，只观察。</p>
+    </div>
+    <div class="tip-card">
+      <h4>进食日记模板</h4>
+      <ul>
+        <li><strong>时间 + 地点</strong></li>
+        <li><strong>食物与量</strong></li>
+        <li><strong>进食前情绪</strong>（0-10 评分）</li>
+        <li><strong>进食后情绪</strong>（0-10 评分）</li>
+        <li><strong>是否有补偿冲动</strong></li>
+        <li><strong>应对方式</strong></li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h4>情绪觉察与应对</h4>
+      <ul>
+        <li>识别触发情绪：焦虑？内疚？失控感？</li>
+        <li>暂停 5 分钟：做 5 次深呼吸</li>
+        <li>替代行为：写日记、听音乐、涂色、拼图</li>
+        <li>延迟补偿：告诉自己"等 15 分钟再做决定"</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h4>家庭支持要点</h4>
+      <ul>
+        <li>不评论身材、体重、食量</li>
+        <li>不在餐桌上制造紧张气氛</li>
+        <li>用"我注意到你最近…"代替指责</li>
+        <li>陪伴但不监督——坐在一起吃饭本身就是支持</li>
+        <li>照顾好自己，寻求家属支持资源</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="danger-signals">
+    <h4>危险信号：何时需要立即寻求专业帮助</h4>
+    <ul>
+      <li>体重持续下降，且 BMI 降至 13 以下</li>
+      <li>拒绝所有进食或饮水超过 24 小时</li>
+      <li>出现自伤或自杀念头</li>
+      <li>频繁晕厥、严重头晕或心悸</li>
+      <li>剧烈腹痛、呕血或便血</li>
+      <li>电解质严重紊乱（血钾 &lt; 3.0 mmol/L）</li>
+      <li>心率持续 &lt; 40 次/分或血压显著偏低</li>
+    </ul>
+    <p style="margin-top:10px;font-size:0.82rem;color:#991b1b;">以上任一情况出现，请立即前往综合医院急诊或联系主治医生。</p>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>推荐阅读与资源</h3>
+    <ul>
+      <li><strong>书籍：</strong>《进食障碍的认知行为治疗》— Christopher G. Fairburn</li>
+      <li><strong>书籍：</strong>《帮助你的孩子克服进食障碍》— James Lock &amp; Daniel Le Grange（家庭治疗 FBT 指南）</li>
+      <li><strong>书籍：</strong>《Sick Enough》— Jennifer L. Gaudiani（进食障碍医学并发症指南）</li>
+      <li><strong>自助工具：</strong>Recovery Record App（进食障碍康复追踪应用）</li>
+      <li><strong>支持热线：</strong>全国心理援助热线 400-161-9995</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>
+    <strong>免责声明：</strong>本指南仅供信息参考，不能替代专业医疗建议。
+    进食障碍是严重的心理健康问题，请在医生、营养师、心理治疗师的指导下进行康复。
+    如出现前述危险信号，请立即就医。
+  </p>
+</footer>
+
+<script>
+function calculateBMI() {
+  const h = parseFloat(document.getElementById('height').value);
+  const w = parseFloat(document.getElementById('weight').value);
+  const age = parseInt(document.getElementById('age').value);
+  const gender = document.getElementById('gender').value;
+  const box = document.getElementById('resultBox');
+
+  if (!h || !w || !age) { alert('请填写身高、体重和年龄'); return; }
+  const hm = h / 100;
+  const bmi = w / (hm * hm);
+
+  // BMR (Mifflin-St Jeor)
+  let bmr;
+  if (gender === 'female') {
+    bmr = 10 * w + 6.25 * h - 5 * age - 161;
+  } else {
+    bmr = 10 * w + 6.25 * h - 5 * age + 5;
+  }
+
+  // Target weight (BMI 20)
+  const targetWeight = 20 * hm * hm;
+  const weightGainNeeded = Math.max(0, targetWeight - w);
+  const weeksNeeded = weightGainNeeded > 0 ? Math.ceil(weightGainNeeded / 0.5) : 0;
+
+  // Calorie recommendations
+  const maintCal = Math.round(bmr * 1.3);
+  const startCal = Math.round(bmr * 1.1);
+  const cappedStartCal = Math.min(startCal, 3000);
+
+  // Ensure cups
+  let ensureCups = 0;
+  if (bmi < 13) ensureCups = 6;
+  else if (bmi < 15) ensureCups = 4;
+  else if (bmi < 17) ensureCups = 2;
+  else if (bmi < 18.5) ensureCups = 1;
+  else ensureCups = 0;
+
+  // BMI level
+  let level = '', levelColor = '';
+  if (bmi < 13) { level = '极低体重 - 需住院监护'; levelColor = '#b91c1c;background:#fee2e2'; }
+  else if (bmi < 15) { level = '严重低体重'; levelColor = '#c2410c;background:#ffedd5'; }
+  else if (bmi < 17) { level = '中度低体重'; levelColor = '#b45309;background:#fef3c7'; }
+  else if (bmi < 18.5) { level = '轻度低体重'; levelColor = '#a16207;background:#fef9c3'; }
+  else if (bmi < 24) { level = '正常体重'; levelColor = '#15803d;background:#dcfce7'; }
+  else { level = '超重或以上'; levelColor = '#b45309;background:#fef3c7'; }
+
+  // BMI gauge: map 10-30 to 0%-100%
+  const gaugePos = Math.max(0, Math.min(100, ((bmi - 10) / 20) * 100));
+  document.getElementById('bmiMarker').style.left = gaugePos + '%';
+
+  document.getElementById('rBmi').innerHTML = bmi.toFixed(1);
+  document.getElementById('rLevel').innerHTML = '<span class="bmi-level" style="color:' + levelColor.split(';')[0] + ';background:' + levelColor.split(';')[1] + '">' + level + '</span>';
+  document.getElementById('rBmr').textContent = Math.round(bmr) + ' kcal/天';
+  document.getElementById('rStartCal').textContent = cappedStartCal + ' kcal/天（安全上限 3000 kcal）';
+  document.getElementById('rMaintCal').textContent = Math.min(maintCal, 3000) + ' kcal/天';
+  document.getElementById('rEnsure').textContent = bmi >= 18.5 ? '无需安素' : ensureCups + ' 杯安素/天（约 ' + (ensureCups * 250) + ' kcal）';
+  document.getElementById('rTarget').textContent = weightGainNeeded > 0 ? '需增重约 ' + weightGainNeeded.toFixed(1) + ' kg（目标 BMI 20）' : '已达标，进入维持期';
+  document.getElementById('rWeeks').textContent = weeksNeeded > 0 ? '约 ' + weeksNeeded + ' 周（按 0.5-1 kg/周）' : '-';
+
+  box.classList.add('show');
+}
+
+// Smooth scroll for nav
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
